@@ -15,7 +15,7 @@ from safe_mt.verifier import Verifier
 
 
 def _cmd_verify(args: argparse.Namespace) -> int:
-    verifier = Verifier.default(load_config(args.config)) if hasattr(Verifier, "default") else Verifier()
+    verifier = Verifier.default(load_config(args.config))
     report = verifier.verify(args.source, args.candidate, args.src_lang, args.tgt_lang)
     print(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
     return 1 if report.is_critical else 0
@@ -31,7 +31,7 @@ def _cmd_translate(args: argparse.Namespace) -> int:
     rcfg = cfg.get("router", {})
     translator = NLLBTranslator(tcfg.get("model", "facebook/nllb-200-distilled-600M"),
                                 temperature=tcfg.get("sampling_temperature", 0.8))
-    verifier = Verifier.default(cfg) if hasattr(Verifier, "default") else Verifier()
+    verifier = Verifier.default(cfg)
     router = Router(rcfg.get("qe_threshold", 0.75), rcfg.get("use_verifier", True))
     pipe = SafeMTPipeline(translator, verifier=verifier, router=router)
     result = pipe.run(args.source, args.src_lang, args.tgt_lang, n=args.n)

@@ -1,0 +1,20 @@
+{"id": "hi-fee-ok", "src_lang": "en", "tgt_lang": "hi", "source": "The fee is 2,500 rupees.", "candidate": "फीस 2,500 रुपये है।", "expected_flags": []}
+{"id": "hi-fee-deva-digits", "src_lang": "en", "tgt_lang": "hi", "source": "The fee is 2,500 rupees.", "candidate": "फीस २,५०० रुपये है।", "expected_flags": []}
+{"id": "hi-fee-x10", "src_lang": "en", "tgt_lang": "hi", "source": "The fee is 2,500 rupees.", "candidate": "फीस 25,000 रुपये है।", "expected_flags": ["number_mismatch"]}
+{"id": "hi-crore-words", "src_lang": "en", "tgt_lang": "hi", "source": "The project costs 2.5 crore rupees.", "candidate": "परियोजना की लागत ढाई करोड़ रुपये है।", "expected_flags": []}
+{"id": "hi-crore-to-lakh", "src_lang": "en", "tgt_lang": "hi", "source": "The project costs 2.5 crore rupees.", "candidate": "परियोजना की लागत 2.5 लाख रुपये है।", "expected_flags": ["number_mismatch"]}
+{"id": "hi-million-to-lakh", "src_lang": "en", "tgt_lang": "hi", "source": "About 1.5 million people live in the city.", "candidate": "शहर में लगभग 15 लाख लोग रहते हैं।", "expected_flags": []}
+{"id": "hi-dose-swap", "src_lang": "en", "tgt_lang": "hi", "source": "Take two tablets three times a day.", "candidate": "दिन में दो बार दो गोलियाँ लें।", "expected_flags": ["number_mismatch"]}
+{"id": "hi-dose-ok", "src_lang": "en", "tgt_lang": "hi", "source": "Take two tablets three times a day.", "candidate": "दिन में तीन बार दो गोलियाँ लें।", "expected_flags": []}
+{"id": "hi-number-dropped", "src_lang": "en", "tgt_lang": "hi", "source": "Call 108 within 5 minutes.", "candidate": "5 मिनट के अंदर कॉल करें।", "expected_flags": ["number_omitted"]}
+{"id": "hi-copy", "src_lang": "en", "tgt_lang": "hi", "source": "The meeting is on Monday.", "candidate": "The meeting is on Monday.", "expected_flags": ["source_copy", "wrong_script"]}
+{"id": "hi-code-mixed", "src_lang": "en", "tgt_lang": "hi", "source": "Please fill the form online by Friday.", "candidate": "कृपया शुक्रवार तक form online भर दें।", "expected_flags": ["latin_span"]}
+{"id": "ta-fee-ok", "src_lang": "en", "tgt_lang": "ta", "source": "The fee is 2,500 rupees.", "candidate": "கட்டணம் 2,500 ரூபாய்.", "expected_flags": []}
+{"id": "ta-fee-words", "src_lang": "en", "tgt_lang": "ta", "source": "The fee is 2,500 rupees.", "candidate": "கட்டணம் இரண்டாயிரத்து ஐந்நூறு ரூபாய்.", "expected_flags": []}
+{"id": "ta-fee-x10", "src_lang": "en", "tgt_lang": "ta", "source": "The fee is 2,500 rupees.", "candidate": "கட்டணம் இருபத்தைந்தாயிரம் ரூபாய்.", "expected_flags": ["number_mismatch"]}
+{"id": "ta-lakh-words", "src_lang": "en", "tgt_lang": "ta", "source": "The loan is 2.5 lakh rupees.", "candidate": "கடன் இரண்டரை லட்சம் ரூபாய்.", "expected_flags": []}
+{"id": "ta-tamil-digits", "src_lang": "en", "tgt_lang": "ta", "source": "The fee is 25 rupees.", "candidate": "கட்டணம் ௨௫ ரூபாய்.", "expected_flags": []}
+{"id": "ta-injured", "src_lang": "en", "tgt_lang": "ta", "source": "Five people were injured.", "candidate": "ஐந்து பேர் காயமடைந்தனர்.", "expected_flags": []}
+{"id": "ta-injured-wrong", "src_lang": "en", "tgt_lang": "ta", "source": "Five people were injured.", "candidate": "ஆறு பேர் காயமடைந்தனர்.", "expected_flags": ["number_mismatch"]}
+{"id": "ta-wrong-script", "src_lang": "en", "tgt_lang": "ta", "source": "The loan is 2.5 lakh rupees.", "candidate": "कर्ज़ ढाई लाख रुपये है।", "expected_flags": ["wrong_script"]}
+{"id": "ta-devanagari-span", "src_lang": "en", "tgt_lang": "ta", "source": "The price is high.", "candidate": "விலை अधिक அதிகமாக உள்ளது.", "expected_flags": ["foreign_script_span"]}
