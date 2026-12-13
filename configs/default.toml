@@ -1,0 +1,45 @@
+# Safe MT default configuration.
+# Thresholds here are placeholders. Tune them on the dev split only (proposal 10.1).
+
+[languages]
+supported = ["en", "hi", "ta"]
+
+[translation]
+# "nllb" (facebook/nllb-200-distilled-600M) or "indictrans2" (not wired yet)
+backend = "nllb"
+model = "facebook/nllb-200-distilled-600M"
+num_candidates = 8
+sampling_temperature = 0.8
+
+[qe]
+backend = "none"            # "none" or "comet-kiwi"
+model = "Unbabel/wmt22-cometkiwi-da"
+
+[router]
+# Accept the best candidate when its QE is at least this and the verifier
+# finds nothing critical. Placeholder until tuned on dev.
+qe_threshold = 0.75
+use_verifier = true         # false = the QE-only baseline (E4)
+selection = "qe_gate"       # "qe_only", "qe_gate" or "random" (E5)
+
+[large_model]
+backend = "none"            # a 7B to 9B quantised model on the Mac, not wired yet
+
+[verifier.script]
+# Share of letters that must be in the target's script.
+min_expected_script_share = 0.5
+# Share of target letters in Latin script above which we raise a minor flag.
+max_latin_share = 0.3
+# Share of candidate words copied from the source above which we flag a copy.
+source_copy_threshold = 0.5
+
+[verifier.severity]
+# Placeholder severities until the team's rubric is written (Week 1 checklist).
+number_mismatch = "critical"
+number_omitted = "major"
+number_added = "major"
+wrong_script = "critical"
+empty_output = "critical"
+source_copy = "critical"
+foreign_script_span = "major"
+latin_span = "minor"

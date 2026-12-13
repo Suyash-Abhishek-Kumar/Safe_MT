@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safe-mt"
+version = "0.1.0"
+description = "Finding, routing around and optimising against critical translation errors in Hindi and Tamil"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+models = [
+    "torch>=2.2",
+    "transformers>=4.40",
+    "sentencepiece>=0.2",
+]
+qe = ["unbabel-comet>=2.2"]
+
+[project.scripts]
+safe-mt = "safe_mt.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["safe_mt*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "models: needs downloaded model weights and a GPU or a big machine; skipped in CI",
+]
+addopts = "-m 'not models'"

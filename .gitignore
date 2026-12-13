@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Models, caches and run outputs (never commit these)
+models/
+checkpoints/
+hf_cache/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+runs/
+outputs/
+wandb/
+
+# Data that must not be redistributed (keep licensed corpora out of git)
+data/raw/
+data/private/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

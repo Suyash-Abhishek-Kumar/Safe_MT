@@ -1,0 +1,8 @@
+# Heavy dependencies for running real models (Google GPU or the 24 GB Mac).
+# Not installed in CI. Install with: pip install -r requirements-models.txt
+torch>=2.2
+transformers>=4.40
+sentencepiece>=0.2
+# Quality estimation (COMET-Kiwi). Check each model's licence before use:
+# some COMET models are research or non-commercial only.
+unbabel-comet>=2.2

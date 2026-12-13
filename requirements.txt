@@ -1,0 +1,2 @@
+# Core: the verifier, router and tests use the Python standard library only.
+pytest>=8
