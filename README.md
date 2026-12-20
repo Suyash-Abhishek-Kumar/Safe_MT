@@ -21,7 +21,8 @@ source ─► small MT model ─► N candidates ─► QE score ─► S1 verif
 
 | Part | Code | Status |
 |---|---|---|
-| Small MT model (N candidates) | `safe_mt/pipeline/translate.py` | NLLB-200 adapter written, not run in CI; IndicTrans2 placeholder |
+| Small MT model (N candidates) | `safe_mt/pipeline/translate.py` | NLLB-200 (default) and IndicTrans2 backends, batched, timed; not run with real weights in CI |
+| chrF++ baseline and timing | `safe_mt/eval/`, `scripts/run_small_model.py` | Tested with a fake model; see [`docs/running_the_small_model.md`](docs/running_the_small_model.md) |
 | QE scoring | `safe_mt/pipeline/qe.py` | COMET-Kiwi adapter written, not run in CI |
 | S1 critical-content verifier | `safe_mt/verifier/` | Numbers and script/source-copy checks done and tested; units, dates, names, negation, omission to come |
 | S3 router | `safe_mt/pipeline/router.py` | QE-only baseline and critical-aware routing, tested |
@@ -38,11 +39,13 @@ safe_mt/
   cli.py              `python -m safe_mt ...`
   verifier/           S1: one module per check, combined by Verifier
   pipeline/           translate, qe, router (+ select), defer, pipeline
+  eval/               chrF++ and the small-model runner
 configs/default.toml  thresholds and severities (placeholders until tuned on dev)
 tests/                unit tests (no models needed)
 data/examples/        small hand-made examples for demos
 docs/                 notes for the team, e.g. linguistic assumptions to confirm
-scripts/              one-off scripts and demos
+scripts/              run_small_model.py, fetch_eval_data.py, demos
+notebooks/            Colab notebook for the Google GPU
 ```
 
 ## Setup
@@ -65,7 +68,7 @@ python -m safe_mt translate --source "The loan of Rs 2.5 lakh is due on 5 March.
 
 Model weights are downloaded by Hugging Face into its cache and are never committed. CI installs only `requirements.txt`; tests that need models must be marked `@pytest.mark.models`, which is skipped by default.
 
-Check every model and dataset licence before use: NLLB-200 is CC-BY-NC 4.0, and some COMET models are gated or non-commercial.
+Check every model and dataset licence before use: NLLB-200 is CC-BY-NC 4.0 (research use), IndicTrans2 is MIT but gated, FLORES+ must not be redistributed, and some COMET models are gated or non-commercial.
 
 ## Checking a translation
 
@@ -109,7 +112,15 @@ python scripts/run_examples.py
 
 ## Sprint 1 demo
 
-On the Google GPU or the Mac, translate one sentence into N candidates with NLLB-200 and check each:
+**Full instructions, model licences and the chrF++ baseline: [`docs/running_the_small_model.md`](docs/running_the_small_model.md).** On Colab, open `notebooks/run_small_model_colab.ipynb`.
+
+Translate the 12 demo sentences into N Hindi and Tamil candidates, with verifier flags and timing:
+
+```bash
+python scripts/run_small_model.py --input data/samples/demo_en.txt -n 4
+```
+
+Or translate one sentence into N candidates with NLLB-200 and check each:
 
 ```bash
 pip install -r requirements-models.txt

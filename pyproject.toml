@@ -11,12 +11,16 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "sacrebleu>=2.4"]
 models = [
     "torch>=2.2",
     "transformers>=4.40",
     "sentencepiece>=0.2",
+    "huggingface_hub>=0.23",
+    "datasets>=2.19",
+    "sacrebleu>=2.4",
 ]
+indictrans2 = ["IndicTransToolkit>=1.1"]
 qe = ["unbabel-comet>=2.2"]
 
 [project.scripts]
