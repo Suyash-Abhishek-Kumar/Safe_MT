@@ -1,0 +1,14 @@
+# English demo sentences for the small-model run (no references).
+# Written for this repo to exercise numbers, negation and names; not evaluation data.
+Take two tablets three times a day for 5 days.
+The loan of Rs 2.5 lakh is due on 15 March.
+Do not give this medicine to children under 12 years of age.
+The train to Chennai leaves at 6:45 in the morning from platform 3.
+The company reported a profit of 1,200 crore rupees this year.
+Priya will not attend the meeting on Friday.
+The fee is 2,500 rupees and must be paid before 30 June.
+About 40 percent of the students passed the exam.
+Keep the vaccine between 2 and 8 degrees Celsius.
+The bridge is 1.5 kilometres long and was built in 1998.
+Call the helpline at 104 if the fever lasts more than three days.
+Ravi sold 350 bags of rice to the cooperative in Madurai.
