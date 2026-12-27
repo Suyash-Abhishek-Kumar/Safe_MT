@@ -24,13 +24,11 @@ def _cmd_verify(args: argparse.Namespace) -> int:
 def _cmd_translate(args: argparse.Namespace) -> int:
     from safe_mt.pipeline.pipeline import SafeMTPipeline
     from safe_mt.pipeline.router import Router
-    from safe_mt.pipeline.translate import NLLBTranslator
+    from safe_mt.pipeline.translate import make_translator
 
     cfg = load_config(args.config)
-    tcfg = cfg.get("translation", {})
     rcfg = cfg.get("router", {})
-    translator = NLLBTranslator(tcfg.get("model", "facebook/nllb-200-distilled-600M"),
-                                temperature=tcfg.get("sampling_temperature", 0.8))
+    translator = make_translator(cfg, backend=args.backend, device=args.device)
     verifier = Verifier.default(cfg)
     router = Router(rcfg.get("qe_threshold", 0.75), rcfg.get("use_verifier", True))
     pipe = SafeMTPipeline(translator, verifier=verifier, router=router)
@@ -56,6 +54,9 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("--src-lang", default="en", choices=["en", "hi", "ta"])
     t.add_argument("--tgt-lang", required=True, choices=["en", "hi", "ta"])
     t.add_argument("-n", type=int, default=4)
+    t.add_argument("--backend", choices=["nllb", "indictrans2"], default=None,
+                   help="translation model (default: [translation] backend in the config)")
+    t.add_argument("--device", default=None, help="cuda, mps or cpu (default: best available)")
     t.set_defaults(func=_cmd_translate)
 
     args = parser.parse_args(argv)

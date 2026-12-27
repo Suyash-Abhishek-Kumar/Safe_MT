@@ -5,11 +5,17 @@
 supported = ["en", "hi", "ta"]
 
 [translation]
-# "nllb" (facebook/nllb-200-distilled-600M) or "indictrans2" (not wired yet)
+# "nllb" (facebook/nllb-200-distilled-600M, CC-BY-NC 4.0, not gated) or
+# "indictrans2" (ai4bharat/indictrans2-en-indic-dist-200M, MIT, gated on Hugging Face).
+# See docs/running_the_small_model.md.
 backend = "nllb"
 model = "facebook/nllb-200-distilled-600M"
-num_candidates = 8
+num_candidates = 8          # N sampled candidates per sentence (decide N in Week 1)
 sampling_temperature = 0.8
+top_p = 1.0
+num_beams = 4               # the single beam-search output used for the chrF++ baseline
+max_new_tokens = 256
+seed = 1234
 
 [qe]
 backend = "none"            # "none" or "comet-kiwi"
