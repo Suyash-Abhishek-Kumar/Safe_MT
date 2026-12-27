@@ -6,6 +6,8 @@ source copy. Each check lives in its own module and implements
 :class:`safe_mt.verifier.base.Check`.
 """
 
+from safe_mt.verifier.numbers import NumberCheck, extract_numbers
+from safe_mt.verifier.script import ScriptCheck
 from safe_mt.verifier.verifier import Verifier
 
-__all__ = ["Verifier"]
+__all__ = ["Verifier", "NumberCheck", "ScriptCheck", "extract_numbers"]

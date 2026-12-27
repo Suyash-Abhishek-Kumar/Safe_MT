@@ -1,2 +1,4 @@
 # Core: the verifier, router and tests use the Python standard library only.
 pytest>=8
+# chrF++ for the baseline (light, no model weights).
+sacrebleu>=2.4
