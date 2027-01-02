@@ -29,6 +29,7 @@ source ─► small MT model ─► N candidates ─► QE score ─► S1 verif
 | S4 selection | `safe_mt/pipeline/router.py` (`select`) | `qe_only`, `qe_gate`, `random`, tested |
 | Deferral to a large model | `safe_mt/pipeline/defer.py` | Placeholder until the Week 1 speed test |
 | Whole pipeline | `safe_mt/pipeline/pipeline.py` | Wired end to end with test doubles |
+| Dev/test split (draft) | `safe_mt/data/split.py`, `scripts/make_split.py` | Seeded picker with a committed manifest of ids and hashes; not yet run on the real pools, see [`docs/dev_test_split.md`](docs/dev_test_split.md) |
 
 ## Repository layout
 
@@ -40,11 +41,13 @@ safe_mt/
   verifier/           S1: one module per check, combined by Verifier
   pipeline/           translate, qe, router (+ select), defer, pipeline
   eval/               chrF++ and the small-model runner
+  data/               sentence picking and the dev/test split
 configs/default.toml  thresholds and severities (placeholders until tuned on dev)
 tests/                unit tests (no models needed)
 data/examples/        small hand-made examples for demos
+data/splits/          dev/test split manifests (ids and hashes only, no text)
 docs/                 notes for the team, e.g. linguistic assumptions to confirm
-scripts/              run_small_model.py, fetch_eval_data.py, demos
+scripts/              run_small_model.py, fetch_eval_data.py, make_split.py, demos
 notebooks/            Colab notebook for the Google GPU
 ```
 
